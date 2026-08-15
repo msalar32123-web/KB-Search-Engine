@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kb-search
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: KB_DATA_DIR
+        value: /var/data
+      - key: KB_ADMIN_TOKEN
+        generateValue: true
+      - key: KB_MAX_CRAWL_PAGES
+        value: "100"
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: GUNICORN_THREADS
+        value: "4"
+      - key: GUNICORN_TIMEOUT
+        value: "300"
+    disk:
+      name: kb-search-data
+      mountPath: /var/data
+      sizeGB: 1

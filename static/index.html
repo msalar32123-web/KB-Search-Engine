@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KB Search — a local web search engine prototype powered by KB Rank.">
+<title>KB Search — Knowledge Ranked Better</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="mark">KB</span><span>Search</span></a>
+  <nav>
+    <a href="#search">Search</a>
+    <a href="#algorithm">KB Rank</a>
+    <a href="/admin">Crawler</a>
+  </nav>
+  <button id="themeBtn" class="theme" aria-label="Toggle theme">◐</button>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">KNOWLEDGE-BASED SEARCH</div>
+    <h1>Search smarter.<br><span>Rank what matters.</span></h1>
+    <p>KB Search combines crawling, indexing, full-text retrieval and <b>KB Rank</b> into one working local search-engine prototype.</p>
+    <form id="heroForm" class="searchbox">
+      <span class="glass">⌕</span>
+      <input id="heroQuery" placeholder="Search indexed web pages..." autocomplete="off">
+      <button>Search</button>
+    </form>
+    <div class="quick">
+      <button data-q="artificial intelligence">Artificial Intelligence</button>
+      <button data-q="web development">Web Development</button>
+      <button data-q="financial freedom">Financial Freedom</button>
+    </div>
+  </div>
+
+  <div class="scorecard">
+    <div class="ring"><div><strong>KB</strong><span>Rank Engine</span></div></div>
+    <ul>
+      <li><span>Retrieval</span><b>FTS5</b></li>
+      <li><span>Storage</span><b>SQLite</b></li>
+      <li><span>Crawler</span><b>Built-in</b></li>
+      <li><span>API</span><b>Python</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section light" id="search">
+  <div class="head">
+    <div><div class="eyebrow">LIVE INDEX</div><h2>KB Search Results</h2></div>
+    <p id="meta">Ready</p>
+  </div>
+
+  <form id="searchForm" class="searchbox wide">
+    <span class="glass">⌕</span>
+    <input id="searchInput" placeholder="Search..." autocomplete="off">
+    <button>Search</button>
+  </form>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="technology">Technology</button>
+    <button class="filter" data-filter="business">Business</button>
+    <button class="filter" data-filter="creative">Creative</button>
+    <button class="filter" data-filter="education">Education</button>
+  </div>
+
+  <div class="results-layout">
+    <div id="results" class="results">
+      <div class="empty">Search the local KB index or open <b>Crawler</b> to add websites.</div>
+    </div>
+
+    <aside>
+      <div class="aside-title"><b>Engine Status</b><span id="livePill">LIVE</span></div>
+      <p id="stats">Loading index stats...</p>
+      <div class="factor"><div><span>Semantic / text relevance</span><b>30%</b></div><i><em style="width:100%"></em></i></div>
+      <div class="factor"><div><span>Authority</span><b>18%</b></div><i><em style="width:60%"></em></i></div>
+      <div class="factor"><div><span>Quality</span><b>18%</b></div><i><em style="width:60%"></em></i></div>
+      <div class="factor"><div><span>Freshness</span><b>10%</b></div><i><em style="width:33%"></em></i></div>
+      <div class="factor"><div><span>User value proxy</span><b>12%</b></div><i><em style="width:40%"></em></i></div>
+      <div class="factor"><div><span>Trust</span><b>12%</b></div><i><em style="width:40%"></em></i></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="algorithm">
+  <div class="eyebrow">THE ALGORITHM</div>
+  <h2>KB Rank v2</h2>
+  <div class="formula">KB = 0.30R + 0.18A + 0.18Q + 0.10F + 0.12U + 0.12T − P</div>
+  <div class="grid">
+    <article><b>R</b><h3>Relevance</h3><p>SQLite FTS5 retrieval score normalized into a relevance signal.</p></article>
+    <article><b>A</b><h3>Authority</h3><p>In-degree from discovered links within the local crawl graph.</p></article>
+    <article><b>Q</b><h3>Quality</h3><p>Content depth, title quality and readable text length.</p></article>
+    <article><b>F</b><h3>Freshness</h3><p>Recent crawls score higher until the index refreshes.</p></article>
+    <article><b>U</b><h3>User Value</h3><p>A heuristic using useful page structure and content completeness.</p></article>
+    <article><b>T</b><h3>Trust</h3><p>HTTPS, domain consistency and clean crawl behavior.</p></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="brand"><span class="mark">KB</span><span>Search</span></div>
+  <span>KB Rank™ • Local search engine prototype</span>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

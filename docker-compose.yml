@@ -1,0 +1,16 @@
+services:
+  kb-search:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      KB_DATA_DIR: "/data"
+      KB_ADMIN_TOKEN: "${KB_ADMIN_TOKEN:?Set KB_ADMIN_TOKEN in your shell or .env file}"
+      KB_MAX_CRAWL_PAGES: "100"
+    volumes:
+      - kb_search_data:/data
+    restart: unless-stopped
+
+volumes:
+  kb_search_data:

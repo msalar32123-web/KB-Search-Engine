@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KB Search Crawler</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="mark">KB</span><span>Search</span></a>
+  <nav><a href="/">Search</a><a href="/admin">Crawler</a></nav>
+</header>
+
+<main>
+<section class="section">
+  <div class="eyebrow">PROTECTED INDEX ADMIN</div>
+  <h2>Website Crawler</h2>
+  <p class="lead">
+    Add public websites to the KB Search index. Production mode protects crawling
+    with an admin token and blocks private/local network destinations.
+  </p>
+
+  <div class="admin-card">
+    <form id="crawlForm">
+      <label>Admin token</label>
+      <input id="adminToken" type="password" placeholder="KB_ADMIN_TOKEN" autocomplete="off" required>
+
+      <label>Seed URL</label>
+      <input id="seedUrl" type="url" placeholder="https://example.com" required>
+
+      <label>Maximum pages</label>
+      <input id="maxPages" type="number" value="20" min="1" max="100">
+
+      <button id="crawlBtn">Start Crawl</button>
+    </form>
+    <pre id="crawlLog">Ready.</pre>
+  </div>
+
+  <div class="admin-card">
+    <div class="aside-title">
+      <b>Index Statistics</b>
+      <button id="refreshStats" class="small-btn">Refresh</button>
+    </div>
+    <div id="adminStats" class="stats-grid"></div>
+  </div>
+</section>
+</main>
+
+<script src="/admin.js"></script>
+</body>
+</html>
